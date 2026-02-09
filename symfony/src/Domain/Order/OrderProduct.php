@@ -1,5 +1,7 @@
 <?php
 
+namespace App\Domain\Order;
+
 class OrderProduct
 {
     public function __construct(

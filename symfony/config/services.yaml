@@ -22,7 +22,7 @@ services:
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
 
-    App\Infrastructure\Base\GetOrders:
+    App\Infrastructure\Base\Connector:
         arguments:
             $url: 'https://api.baselinker.com/connector.php'
             $token: '5017861-5068620-BF8D10SVP4VE19G1R59BD5HMQT2QYCULRNK6M8XJA9JO49VXOE7R5X7Y48G6T490'
