@@ -2,7 +2,23 @@
 
 namespace App\Infrastructure\Base;
 
-class OrderMapper
-{
+use App\Domain\Order\Order;
 
+readonly class OrderMapper
+{
+    public function __construct(private OrderProductMapper $orderProductMapper)
+    {
+    }
+
+    public function map($order): Order
+    {
+        return new Order(
+            orderId: $order['order_id'],
+            orderSource: $order['order_source'],
+            products: array_map(
+                fn($product) => $this->orderProductMapper->map($product),
+                $order['products'],
+            ),
+        );
+    }
 }
