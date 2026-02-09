@@ -17,16 +17,16 @@ readonly class GetOrders
 
     public function execute(): array
     {
-        return $this->client->get($this->url, [
+        $response = $this->client->post($this->url, [
             'headers' => [
                 'X-BLToken' => $this->token,
             ],
-            'query' => [
+            'body' => [
                 'method' => 'getOrders',
-                'parameters' => [
-                    json_encode([])
-                ]
+                // 'parameters' => json_encode(['date_from' => 1407341754]),
             ]
         ]);
+
+        return $response['orders'];
     }
 }

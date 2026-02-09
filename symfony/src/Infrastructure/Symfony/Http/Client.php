@@ -12,8 +12,8 @@ readonly class Client
     {
     }
 
-    public function get(string $url, array $options = []): array
+    public function post(string $url, array $options = []): array
     {
-        return $this->client->request('GET', $url, $options)->toArray();
+        return $this->client->request('POST', $url, $options)->toArray();
     }
 }

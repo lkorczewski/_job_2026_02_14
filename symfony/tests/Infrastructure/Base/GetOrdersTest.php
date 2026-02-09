@@ -16,6 +16,9 @@ class GetOrdersTest extends KernelTestCase
 
     public function testGetOrders()
     {
-        $this->getOrders->execute();
+        $orders = $this->getOrders->execute();
+
+        self::assertIsArray($orders);
+        self::assertCount(1, $orders);
     }
 }
