@@ -6,7 +6,7 @@ use App\Domain\Order\OrderProduct;
 
 class OrderProductMapper
 {
-    public function map($orderProduct)
+    public function map(array $orderProduct): OrderProduct
     {
         return new OrderProduct(
             name: $orderProduct['name'],

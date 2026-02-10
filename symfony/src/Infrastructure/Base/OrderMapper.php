@@ -10,7 +10,7 @@ readonly class OrderMapper
     {
     }
 
-    public function map($order): Order
+    public function map(array $order): Order
     {
         return new Order(
             orderId: $order['order_id'],
