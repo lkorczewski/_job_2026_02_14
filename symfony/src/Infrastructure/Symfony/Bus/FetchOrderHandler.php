@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Infrastructure\Symfony\Bus;
+
+use App\Application\FetchOrders\FetchOrdersCommand;
+use App\Application\FetchOrders\FetchOrdersProcessor;
+use Symfony\Component\Messenger\Attribute\AsMessageHandler;
+
+#[AsMessageHandler]
+readonly class FetchOrderHandler
+{
+    public function __construct(private FetchOrdersProcessor $fetchOrdersProcessor)
+    {
+    }
+
+    public function __invoke(FetchOrdersCommand $command): array
+    {
+        return $this->fetchOrdersProcessor->__invoke($command);
+    }
+}
