@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Infrastructure\InMemory;
 
 use App\Application\FetchOrders\GetOrdersResultsRepository;

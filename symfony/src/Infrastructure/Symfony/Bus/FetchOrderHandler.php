@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Infrastructure\Symfony\Bus;
 
 use App\Application\FetchOrders\FetchOrdersCommand;
