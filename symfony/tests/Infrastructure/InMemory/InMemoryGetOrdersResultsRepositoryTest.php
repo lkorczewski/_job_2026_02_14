@@ -8,7 +8,7 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
 #[Group('unit')]
-class InMemoryGetOrdersResultsRepositoryTest extends TestCase
+final class InMemoryGetOrdersResultsRepositoryTest extends TestCase
 {
     private InMemoryGetOrdersResultsRepository $repository;
 

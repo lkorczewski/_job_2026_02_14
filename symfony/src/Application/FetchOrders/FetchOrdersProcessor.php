@@ -6,7 +6,7 @@ namespace App\Application\FetchOrders;
 
 use App\Infrastructure\Base\GetOrders;
 
-readonly class FetchOrdersProcessor
+final readonly class FetchOrdersProcessor
 {
     public function __construct(
         private GetOrders $getOrders,

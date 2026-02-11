@@ -11,7 +11,7 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[AsCommand(name: 'base:get_orders')]
-readonly class GetOrdersCommand
+final readonly class GetOrdersCommand
 {
     public function __construct(
         private FetchOrdersUseCase $useCase

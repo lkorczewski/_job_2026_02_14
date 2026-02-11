@@ -6,7 +6,7 @@ namespace App\Infrastructure\Base;
 
 use App\Domain\Order\Order;
 
-readonly class OrderMapper
+final readonly class OrderMapper
 {
     public function __construct(private OrderProductMapper $orderProductMapper)
     {

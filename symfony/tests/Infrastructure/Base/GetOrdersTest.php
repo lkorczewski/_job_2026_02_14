@@ -10,7 +10,7 @@ use PHPUnit\Framework\Attributes\Group;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 #[Group('integration')]
-class GetOrdersTest extends KernelTestCase
+final class GetOrdersTest extends KernelTestCase
 {
     private GetOrders $getOrders;
 

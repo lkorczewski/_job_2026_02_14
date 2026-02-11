@@ -9,7 +9,7 @@ use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\Middleware\MiddlewareInterface;
 use Symfony\Component\Messenger\Middleware\StackInterface;
 
-readonly class LoggerMiddleware implements MiddlewareInterface
+final readonly class LoggerMiddleware implements MiddlewareInterface
 {
     public function __construct(private LoggerInterface $logger)
     {

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Application\FetchOrders;
 
-readonly class FetchOrdersCommand
+final readonly class FetchOrdersCommand
 {
     public function __construct(public ?string $source = null)
     {

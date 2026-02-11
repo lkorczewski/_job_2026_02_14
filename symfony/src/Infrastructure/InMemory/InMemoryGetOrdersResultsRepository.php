@@ -6,12 +6,13 @@ namespace App\Infrastructure\InMemory;
 
 use App\Application\FetchOrders\GetOrdersResultsRepository;
 
-class InMemoryGetOrdersResultsRepository implements GetOrdersResultsRepository
+final class InMemoryGetOrdersResultsRepository implements GetOrdersResultsRepository
 {
-    private array $getOrdersResults = [];
+    private array $getOrdersResults;
 
     public function __construct()
     {
+        $this->getOrdersResults = [];
     }
 
     public function save(string $key, array $getOrdersResults): void

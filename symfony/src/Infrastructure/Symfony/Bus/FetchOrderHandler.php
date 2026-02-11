@@ -9,7 +9,7 @@ use App\Application\FetchOrders\FetchOrdersProcessor;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[AsMessageHandler]
-readonly class FetchOrderHandler
+final readonly class FetchOrderHandler
 {
     public function __construct(private FetchOrdersProcessor $fetchOrdersProcessor)
     {

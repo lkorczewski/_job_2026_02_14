@@ -6,7 +6,7 @@ namespace App\Infrastructure\Base;
 
 use App\Domain\Order\OrderProduct;
 
-class OrderProductMapper
+final class OrderProductMapper
 {
     public function map(array $orderProduct): OrderProduct
     {

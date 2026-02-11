@@ -6,7 +6,7 @@ namespace App\Application\FetchOrders;
 
 use App\Application\MessageBus;
 
-readonly class FetchOrdersUseCase
+final readonly class FetchOrdersUseCase
 {
     public function __construct(
         private MessageBus $messageBus,

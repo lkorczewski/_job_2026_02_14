@@ -8,7 +8,7 @@ use App\Infrastructure\HttpClient;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
-class ConnectorTest extends TestCase
+final class ConnectorTest extends TestCase
 {
     private HttpClient & MockObject $client;
 

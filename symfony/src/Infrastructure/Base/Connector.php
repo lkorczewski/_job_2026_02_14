@@ -6,7 +6,7 @@ namespace App\Infrastructure\Base;
 
 use App\Infrastructure\HttpClient;
 
-readonly class Connector
+final readonly class Connector
 {
     public function __construct(
         private HttpClient $client,

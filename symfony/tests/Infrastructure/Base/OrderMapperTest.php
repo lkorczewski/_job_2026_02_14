@@ -10,7 +10,7 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
 #[Group('unit')]
-class OrderMapperTest extends TestCase
+final class OrderMapperTest extends TestCase
 {
     private OrderMapper $orderMapper;
 

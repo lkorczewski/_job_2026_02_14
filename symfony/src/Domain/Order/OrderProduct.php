@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Order;
 
-readonly class OrderProduct
+final readonly class OrderProduct
 {
     public function __construct(
         public string $name,

@@ -7,7 +7,7 @@ namespace App\Infrastructure\Symfony\Http;
 use App\Infrastructure\HttpClient;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-readonly class SymfonyHttpClient implements HttpClient
+final readonly class SymfonyHttpClient implements HttpClient
 {
     public function __construct(private HttpClientInterface $client)
     {
