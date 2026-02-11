@@ -1,0 +1,60 @@
+<?php
+
+declare(strict_types = 1);
+
+namespace App\Infrastructure\InMemory;
+
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\TestCase;
+
+#[Group('unit')]
+class InMemoryGetOrdersResultsRepositoryTest extends TestCase
+{
+    private InMemoryGetOrdersResultsRepository $repository;
+
+    protected function setUp(): void
+    {
+        $this->repository = new InMemoryGetOrdersResultsRepository();
+    }
+
+    public function testSavingAndFinding(): void
+    {
+        $this->repository->save('key-1', [
+            'orders' => [
+                ['order_id' => 1],
+                ['order_id' => 2],
+            ],
+        ]);
+
+        self::assertSame([
+            'orders' => [
+                ['order_id' => 1],
+                ['order_id' => 2],
+            ],
+        ], $this->repository->find('key-1'));
+    }
+
+    public function testFindingWhenNotFound(): void
+    {
+        self::assertNull($this->repository->find('missing-key'));
+    }
+
+    public function testSavingWhenOverwriting(): void
+    {
+        $this->repository->save('key-1', ['orders' => [['order_id' => 1]]]);
+        $this->repository->save('key-1', ['orders' => [['order_id' => 2]]]);
+
+        self::assertSame(
+            ['orders' => [['order_id' => 2]]],
+            $this->repository->find('key-1'),
+        );
+    }
+
+    public function testDeleting(): void
+    {
+        $this->repository->save('key-1', ['orders' => [['order_id' => 1]]]);
+        $this->repository->delete('key-1');
+
+        self::assertNull($this->repository->find('key-1'));
+    }
+}

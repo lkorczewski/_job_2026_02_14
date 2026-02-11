@@ -4,12 +4,12 @@ declare(strict_types = 1);
 
 namespace App\Infrastructure\Base;
 
-use App\Infrastructure\Symfony\Http\Client;
+use App\Infrastructure\HttpClient;
 
 readonly class Connector
 {
     public function __construct(
-        private Client $client,
+        private HttpClient $client,
         private string $url,
         private string $token,
     ) {

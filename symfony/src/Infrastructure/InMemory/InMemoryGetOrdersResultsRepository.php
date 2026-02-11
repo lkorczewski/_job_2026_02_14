@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Infrastructure\InMemory;
+
+use App\Application\FetchOrders\GetOrdersResultsRepository;
+
+class InMemoryGetOrdersResultsRepository implements GetOrdersResultsRepository
+{
+    private array $getOrdersResults = [];
+
+    public function __construct()
+    {
+    }
+
+    public function save(string $key, array $getOrdersResults): void
+    {
+        $this->getOrdersResults[$key] = $getOrdersResults;
+    }
+
+    public function find(string $key): ?array
+    {
+        return $this->getOrdersResults[$key] ?? null;
+    }
+
+    public function delete(string $key): void
+    {
+        unset($this->getOrdersResults[$key]);
+    }
+}

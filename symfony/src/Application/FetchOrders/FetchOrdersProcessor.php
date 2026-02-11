@@ -6,12 +6,18 @@ use App\Infrastructure\Base\GetOrders;
 
 readonly class FetchOrdersProcessor
 {
-    public function __construct(private GetOrders $getOrders)
-    {
+    public function __construct(
+        private GetOrders $getOrders,
+        private GetOrdersResultsRepository $ordersResultsRepository,
+    ) {
     }
 
-    public function __invoke(FetchOrdersCommand $message): array
+    public function __invoke(FetchOrdersCommand $command): array
     {
-        return $this->getOrders->execute();
+        $orders = $this->getOrders->execute();
+
+        $this->ordersResultsRepository->save('key', $orders);
+
+        return $orders;
     }
 }

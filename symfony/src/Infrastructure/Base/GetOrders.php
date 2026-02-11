@@ -4,8 +4,6 @@ declare(strict_types = 1);
 
 namespace App\Infrastructure\Base;
 
-use App\Domain\Order\Order;
-
 readonly class GetOrders
 {
     public function __construct(
@@ -16,7 +14,7 @@ readonly class GetOrders
 
     public function execute(): array
     {
-        // TODO: Pagination
+        // Pagination ignored for the sake of simplicity
         $rawOrders = $this->connector->call('getOrders')['orders'];
 
         return array_map(
