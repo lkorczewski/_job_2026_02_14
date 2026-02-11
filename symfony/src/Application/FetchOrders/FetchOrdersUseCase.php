@@ -14,12 +14,14 @@ readonly class FetchOrdersUseCase
     ) {
     }
 
-    public function __invoke(FetchOrdersCommand $message): void
+    public function __invoke(FetchOrdersCommand $message): array
     {
         $this->messageBus->dispatch($message);
 
         // It's sync, so no need to delay yet
-        $this->ordersResultsRepository->find('key');
+        $orders = $this->ordersResultsRepository->find('key');
         $this->ordersResultsRepository->delete('key');
+
+        return $orders;
     }
 }

@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace App\Presentation\Commands;
 
-use App\Infrastructure\Base\GetOrders;
+use App\Application\FetchOrders\FetchOrdersCommand;
+use App\Application\FetchOrders\FetchOrdersUseCase;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
@@ -13,14 +14,14 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 readonly class GetOrdersCommand
 {
     public function __construct(
-        private GetOrders $getOrders
+        private FetchOrdersUseCase $useCase
     ) {
     }
 
     public function __invoke(
         SymfonyStyle $io,
     ): int {
-        $response = $this->getOrders->execute();
+        $response = $this->useCase->__invoke(new FetchOrdersCommand());
 
         $io->writeln('Get orders');
         $io->writeln(json_encode($response, JSON_PRETTY_PRINT));
