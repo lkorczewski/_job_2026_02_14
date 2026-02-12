@@ -16,7 +16,7 @@ final readonly class FetchOrdersUseCase
     ) {
     }
 
-    public function __invoke(FetchOrdersInput $input): array
+    public function __invoke(FetchOrdersInput $input): ?array
     {
         $command = new FetchOrdersCommand(
             $this->idProvider->generate(),
