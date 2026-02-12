@@ -17,6 +17,11 @@ final class InMemoryGetOrdersResultsRepositoryTest extends TestCase
         $this->repository = new InMemoryGetOrdersResultsRepository();
     }
 
+    public function testFindingWhenMissing(): void
+    {
+        self::assertNull($this->repository->find('missing-key'));
+    }
+
     public function testSavingAndFinding(): void
     {
         $this->repository->save('key-1', [
@@ -34,14 +39,15 @@ final class InMemoryGetOrdersResultsRepositoryTest extends TestCase
         ], $this->repository->find('key-1'));
     }
 
-    public function testFindingWhenNotFound(): void
-    {
-        self::assertNull($this->repository->find('missing-key'));
-    }
-
     public function testSavingWhenOverwriting(): void
     {
         $this->repository->save('key-1', ['orders' => [['order_id' => 1]]]);
+
+        self::assertSame(
+            ['orders' => [['order_id' => 1]]],
+            $this->repository->find('key-1'),
+        );
+
         $this->repository->save('key-1', ['orders' => [['order_id' => 2]]]);
 
         self::assertSame(
@@ -53,6 +59,12 @@ final class InMemoryGetOrdersResultsRepositoryTest extends TestCase
     public function testDeleting(): void
     {
         $this->repository->save('key-1', ['orders' => [['order_id' => 1]]]);
+
+        self::assertSame(
+            ['orders' => [['order_id' => 1]]],
+            $this->repository->find('key-1'),
+        );
+
         $this->repository->delete('key-1');
 
         self::assertNull($this->repository->find('key-1'));

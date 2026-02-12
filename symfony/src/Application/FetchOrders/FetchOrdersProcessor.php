@@ -18,7 +18,7 @@ final readonly class FetchOrdersProcessor
     {
         $orders = $this->getOrders->execute();
 
-        $this->ordersResultsRepository->save('key', $orders);
+        $this->ordersResultsRepository->save($command->id, $orders);
 
         return $orders;
     }
