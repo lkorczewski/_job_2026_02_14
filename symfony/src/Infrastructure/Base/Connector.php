@@ -17,12 +17,13 @@ final readonly class Connector
 
     public function call(string $method, array $parameters = []): array
     {
-        return $this->client->post($this->url, [
-            'headers' => ['X-BLToken' => $this->token],
-            'body' => [
+        return $this->client->post(
+            url: $this->url,
+            headers: ['X-BLToken' => $this->token],
+            body: [
                 'method' => $method,
                 'parameters' => json_encode($parameters),
             ],
-        ]);
+        );
     }
 }

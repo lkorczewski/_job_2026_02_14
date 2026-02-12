@@ -8,6 +8,7 @@ interface HttpClient
 {
     public function post(
         string $url,
-        array $options = []
+        array $headers = [],
+        array $body = [],
     ): array;
 }

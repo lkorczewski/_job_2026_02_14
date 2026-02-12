@@ -14,8 +14,11 @@ final readonly class SymfonyHttpClient implements HttpClient
     }
 
     // Array for the sake of simplicity
-    public function post(string $url, array $options = []): array
+    public function post(string $url, array $headers = [], array $body = []): array
     {
-        return $this->client->request('POST', $url, $options)->toArray();
+        return $this->client->request('POST', $url, [
+            'headers' => $headers,
+            'body' => $body,
+        ])->toArray();
     }
 }
