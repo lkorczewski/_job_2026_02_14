@@ -18,12 +18,6 @@ final readonly class LoggerMiddleware implements MiddlewareInterface
 
     public function handle(Envelope $envelope, StackInterface $stack): Envelope
     {
-        $startTime = microtime(true);
-
-        $envelope = $stack->next()->handle($envelope, $stack);
-
-        $duration = microtime(true) - $startTime;
-
         $message = $envelope->getMessage();
 
         $arguments = [];
@@ -34,10 +28,23 @@ final readonly class LoggerMiddleware implements MiddlewareInterface
             ];
         }
 
+        $this->logger->info('Message received', [
+            'message' => get_class($message),
+            'arguments' => $arguments,
+        ]);
+
+        $startTime = microtime(true);
+
+        $envelope = $stack->next()->handle($envelope, $stack);
+
+        $duration = microtime(true) - $startTime;
+
+        $message = $envelope->getMessage();
+
         $this->logger->info('Message processed', [
             'message' => get_class($message),
             'arguments' => $arguments,
-            'duration' => $duration * 1000,
+            'duration_ms' => $duration * 1000,
         ]);
 
         return $envelope;

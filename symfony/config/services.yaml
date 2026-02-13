@@ -26,3 +26,12 @@ services:
         arguments:
             $url: '%env(BASE_URL)%'
             $token: '%env(BASE_TOKEN)%'
+
+    App\Presentation\Commands\GetOrdersCliCommand:
+        arguments:
+            $timeoutMs: 5000
+            $intervalMs: 1000
+
+    App\Application\FetchOrders\FetchOrdersProcessor:
+        tags:
+            - { name: messenger.message_handler, handles: App\Application\FetchOrders\FetchOrdersCommand }

@@ -17,8 +17,9 @@ final readonly class FetchOrdersProcessor
 
     public function __invoke(FetchOrdersCommand $command): void
     {
-        $orders = $this->getOrdersQuery->execute($command->source);
-
-        $this->getOrdersResultsRepository->save($command->id, $orders);
+        $this->getOrdersResultsRepository->save(
+            key: $command->id,
+            getOrdersResults: $this->getOrdersQuery->execute($command->source)
+        );
     }
 }

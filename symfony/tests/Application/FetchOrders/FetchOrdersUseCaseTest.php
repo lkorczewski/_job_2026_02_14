@@ -256,7 +256,7 @@ final class FetchOrdersUseCaseTest extends KernelTestCase
         ];
     }
 
-    public function testRemoteError()
+    public function testRemoteError(): void
     {
         $this->client->method('post')->willReturn([
             'status' => 'ERROR',

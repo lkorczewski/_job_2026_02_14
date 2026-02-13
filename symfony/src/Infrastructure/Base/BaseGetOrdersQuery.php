@@ -50,7 +50,7 @@ final readonly class BaseGetOrdersQuery implements GetOrdersQuery
 
         if ($response['status'] === 'ERROR') {
             return GetOrdersResult::createError(
-                message: "API error response: {$response['error_message']}",
+                message: 'API error response: ' . ($response['error_message'] ?? '-'),
             );
         }
 
