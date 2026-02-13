@@ -9,6 +9,7 @@ use App\Application\FetchOrders\FetchOrdersUseCase;
 use App\Domain\Order\Order;
 use App\Domain\Order\OrderProduct;
 use App\Infrastructure\HttpClient;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\MockObject\Stub;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -25,15 +26,17 @@ final class FetchOrdersUseCaseTest extends KernelTestCase
         self::getContainer()->set(HttpClient::class, $this->client);
     }
 
-    public function testGetOrdersMapsResponseFromClient(): void
+    #[DataProvider('fetchOrdersInputProvider')]
+    public function testGetOrdersMapsResponseFromClient(FetchOrdersInput $input, string $orderSource): void
     {
         $this->client->method('post')->willReturn([
+            'status' => 'SUCCESS',
             'orders' => [
                 [
                     'order_id' => 30755032,
                     'shop_order_id' => 0,
                     'external_order_id' => '',
-                    'order_source' => 'personal',
+                    'order_source' => $orderSource,
                     'order_source_id' => 0,
                     'order_source_info' => '-',
                     'order_status_id' => 418644,
@@ -108,19 +111,35 @@ final class FetchOrdersUseCaseTest extends KernelTestCase
             ],
         ]);
 
-        $useCase = self::getContainer()->get(FetchOrdersUseCase::class);
-        $orders = $useCase(new FetchOrdersInput());
+        self::assertEquals(
+            [new Order(
+                orderId: 30755032,
+                orderSource: $orderSource,
+                products: [
+                    new OrderProduct(
+                        name: 'Produkt testowy',
+                        priceBrutto: 10,
+                        quantity: 1,
+                    )
+                ]
+            )],
+            (self::getContainer()->get(FetchOrdersUseCase::class))($input)
+        );
+    }
 
-        self::assertEquals([new Order(
-            orderId: 30755032,
-            orderSource: 'personal',
-            products: [
-                new OrderProduct(
-                    name: 'Produkt testowy',
-                    priceBrutto: 10,
-                    quantity: 1,
-                )
-            ]
-        )], $orders);
+    public static function fetchOrdersInputProvider(): iterable
+    {
+        yield 'empty input' => [
+            new FetchOrdersInput(),
+            'personal',
+        ];
+        yield 'source allegro' => [
+            new FetchOrdersInput('allegro'),
+            'allegro',
+        ];
+        yield 'source empik' => [
+            new FetchOrdersInput('empik'),
+            'empik',
+        ];
     }
 }

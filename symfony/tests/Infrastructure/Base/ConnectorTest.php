@@ -22,14 +22,12 @@ final class ConnectorTest extends TestCase
         $this->client->expects($this->once())
             ->method('post')
             ->with(
-                'https://api.test.com',
-                [
-                    'headers' => ['X-BLToken' => 'TOKEN'],
-                    'body' => [
-                        'method' => 'getOrders',
-                        'parameters' => '{"limit":10}',
-                    ],
-                ]
+                url: 'https://api.test.com',
+                headers: ['X-BLToken' => 'TOKEN'],
+                body: [
+                    'method' => 'getOrders',
+                    'parameters' => '{"limit":10}',
+                ],
             )
             ->willReturn(['status' => 'OK']);
 

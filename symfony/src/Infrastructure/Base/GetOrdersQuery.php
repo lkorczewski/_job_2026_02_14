@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Base;
 
-final readonly class GetOrders
+final readonly class GetOrdersQuery
 {
     public function __construct(
         private Connector $connector,
@@ -12,14 +12,20 @@ final readonly class GetOrders
     ) {
     }
 
-    public function execute(): array
+    public function execute(?string $source = null): array
     {
+        $parameters = $source !== null ? ['filter_order_source' => $source] : [];
+
         // Pagination ignored for the sake of simplicity
-        $rawOrders = $this->connector->call('getOrders')['orders'];
+        $result = $this->connector->call('getOrders', $parameters);
+
+        if ($result['status'] !== 'SUCCESS') {
+            return [];
+        }
 
         return array_map(
             fn(array $rawOrder) => $this->orderMapper->map($rawOrder),
-            $rawOrders
+            $result['orders']
         );
     }
 }

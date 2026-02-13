@@ -6,6 +6,7 @@ namespace App\Presentation\Commands;
 
 use App\Application\FetchOrders\FetchOrdersInput;
 use App\Application\FetchOrders\FetchOrdersUseCase;
+use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
@@ -20,8 +21,9 @@ final readonly class GetOrdersCommand
 
     public function __invoke(
         SymfonyStyle $io,
+        #[Argument] ?string $source = null
     ): int {
-        $response = $this->useCase->__invoke(new FetchOrdersInput());
+        $response = $this->useCase->__invoke(new FetchOrdersInput($source));
 
         $io->writeln('Get orders');
         $io->writeln(json_encode($response, JSON_PRETTY_PRINT));
