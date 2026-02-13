@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Symfony\Bus;
 
+use App\Application\FetchOrders\FetchOrdersCommand;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\Middleware\MiddlewareInterface;
@@ -23,8 +24,19 @@ final readonly class LoggerMiddleware implements MiddlewareInterface
 
         $duration = microtime(true) - $startTime;
 
+        $message = $envelope->getMessage();
+
+        $arguments = [];
+        if ($message instanceof FetchOrdersCommand) {
+            $arguments = [
+                'id' => $message->id,
+                'source' => $message->source,
+            ];
+        }
+
         $this->logger->info('Message processed', [
-            'message' => get_class($envelope->getMessage()),
+            'message' => get_class($message),
+            'arguments' => $arguments,
             'duration' => $duration * 1000,
         ]);
 

@@ -4,22 +4,21 @@ declare(strict_types=1);
 
 namespace App\Application\FetchOrders;
 
-use App\Infrastructure\Base\GetOrdersQuery;
+use App\Domain\Order\GetOrdersQuery;
+use App\Domain\Order\GetOrdersResultsRepository;
 
 final readonly class FetchOrdersProcessor
 {
     public function __construct(
         private GetOrdersQuery $getOrdersQuery,
-        private GetOrdersResultsRepository $ordersResultsRepository,
+        private GetOrdersResultsRepository $getOrdersResultsRepository,
     ) {
     }
 
-    public function __invoke(FetchOrdersCommand $command): array
+    public function __invoke(FetchOrdersCommand $command): void
     {
         $orders = $this->getOrdersQuery->execute($command->source);
 
-        $this->ordersResultsRepository->save($command->id, $orders);
-
-        return $orders;
+        $this->getOrdersResultsRepository->save($command->id, $orders);
     }
 }

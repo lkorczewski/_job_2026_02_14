@@ -23,9 +23,11 @@ final readonly class GetOrdersCommand
         SymfonyStyle $io,
         #[Argument] ?string $source = null
     ): int {
+        $io->writeln('Fetching orders...');
+
         $response = $this->useCase->__invoke(new FetchOrdersInput($source));
 
-        $io->writeln('Get orders');
+        $io->writeln('Orders:');
         $io->writeln(json_encode($response, JSON_PRETTY_PRINT));
 
         return Command::SUCCESS;

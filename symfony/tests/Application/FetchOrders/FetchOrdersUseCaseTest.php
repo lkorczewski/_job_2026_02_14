@@ -255,4 +255,18 @@ final class FetchOrdersUseCaseTest extends KernelTestCase
             'empik',
         ];
     }
+
+    public function testRemoteError()
+    {
+        $this->client->method('post')->willReturn([
+            'status' => 'ERROR',
+            'error_code' => 'ERROR_BAD_ORDER_SOURCE',
+            'error_message' => 'Order source does not exist.',
+        ]);
+
+        self::assertEquals(
+            [],
+            self::getContainer()->get(FetchOrdersUseCase::class)->__invoke(new FetchOrdersInput(source: 'emag'))
+        );
+    }
 }

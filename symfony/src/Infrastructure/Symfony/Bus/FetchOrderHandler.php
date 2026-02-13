@@ -15,8 +15,8 @@ final readonly class FetchOrderHandler
     {
     }
 
-    public function __invoke(FetchOrdersCommand $command): array
+    public function __invoke(FetchOrdersCommand $command): void
     {
-        return $this->fetchOrdersProcessor->__invoke($command);
+        $this->fetchOrdersProcessor->__invoke($command);
     }
 }

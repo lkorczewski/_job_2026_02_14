@@ -6,6 +6,7 @@ namespace App\Application\FetchOrders;
 
 use App\Application\IdProvider;
 use App\Application\MessageBus;
+use App\Domain\Order\GetOrdersResultsRepository;
 
 final readonly class FetchOrdersUseCase
 {
@@ -25,10 +26,11 @@ final readonly class FetchOrdersUseCase
 
         $this->messageBus->dispatch($command);
 
-        // It's sync, so no need to delay yet
-        $orders = $this->ordersResultsRepository->find($command->id);
+        // The result could be passed by Stamp, so it's YAGNI
+        // But the code shouldn't know here whether we're sync or async
+        $result = $this->ordersResultsRepository->find($command->id);
         $this->ordersResultsRepository->delete($command->id);
 
-        return $orders;
+        return $result->orders;
     }
 }

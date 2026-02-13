@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\InMemory;
 
-use App\Application\FetchOrders\GetOrdersResultsRepository;
+use App\Domain\Order\GetOrdersResult;
+use App\Domain\Order\GetOrdersResultsRepository;
 
 final class InMemoryGetOrdersResultsRepository implements GetOrdersResultsRepository
 {
@@ -15,12 +16,12 @@ final class InMemoryGetOrdersResultsRepository implements GetOrdersResultsReposi
         $this->getOrdersResults = [];
     }
 
-    public function save(string $key, array $getOrdersResults): void
+    public function save(string $key, GetOrdersResult $getOrdersResults): void
     {
         $this->getOrdersResults[$key] = $getOrdersResults;
     }
 
-    public function find(string $key): ?array
+    public function find(string $key): ?GetOrdersResult
     {
         return $this->getOrdersResults[$key] ?? null;
     }
