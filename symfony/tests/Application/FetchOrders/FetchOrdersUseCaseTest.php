@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Application\FetchOrders;
 
 use App\Application\FetchOrders\FetchOrdersInput;
+use App\Application\FetchOrders\FetchOrdersResult;
 use App\Application\FetchOrders\FetchOrdersUseCase;
 use App\Domain\Order\Order;
 use App\Domain\Order\OrderProduct;
@@ -207,7 +208,7 @@ final class FetchOrdersUseCaseTest extends KernelTestCase
         ]);
 
         self::assertEquals(
-            [
+            FetchOrdersResult::createSuccess([
                 new Order(
                     orderId: 30755032,
                     orderSource: $orderSource,
@@ -235,7 +236,7 @@ final class FetchOrdersUseCaseTest extends KernelTestCase
                         ),
                     ]
                 )
-            ],
+            ]),
             (self::getContainer()->get(FetchOrdersUseCase::class))($input)
         );
     }
@@ -265,7 +266,7 @@ final class FetchOrdersUseCaseTest extends KernelTestCase
         ]);
 
         self::assertEquals(
-            [],
+            FetchOrdersResult::createError('API error response: Order source does not exist.'),
             self::getContainer()->get(FetchOrdersUseCase::class)->__invoke(new FetchOrdersInput(source: 'emag'))
         );
     }

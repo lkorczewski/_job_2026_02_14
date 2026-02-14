@@ -6,8 +6,7 @@ namespace App\Infrastructure\Base;
 
 use App\Domain\Order\GetOrdersQuery;
 use App\Domain\Order\GetOrdersResult;
-use App\Domain\Order\GetOrdersStatus;
-use Exception;
+use App\Infrastructure\HttpClientException;
 
 final readonly class BaseGetOrdersQuery implements GetOrdersQuery
 {
@@ -24,9 +23,9 @@ final readonly class BaseGetOrdersQuery implements GetOrdersQuery
         // Pagination ignored for the sake of simplicity
         try {
             $response = $this->connector->call('getOrders', $parameters);
-        } catch (Exception $e) {
+        } catch (HttpClientException $exception) {
             return GetOrdersResult::createError(
-                message: $e->getMessage()
+                message: $exception->getMessage()
             );
         }
 

@@ -12,17 +12,17 @@ use PHPUnit\Framework\TestCase;
 #[Group('unit')]
 final class OrderMapperTest extends TestCase
 {
-    private OrderMapper $orderMapper;
+    private DefaultOrderMapper $orderMapper;
 
     protected function setUp(): void
     {
-        $this->orderMapper = new OrderMapper(new OrderProductMapper());
+        $this->orderMapper = new DefaultOrderMapper(new DefaultOrderProductMapper());
     }
 
     // There should be much more cases here
     // But the mapper itself should handle better much more cases
 
-    public function testMappingOrderWithoutProducts()
+    public function testMappingOrderWithoutProducts(): void
     {
         $orderData = [
             'order_id' => 1,
@@ -42,7 +42,7 @@ final class OrderMapperTest extends TestCase
         );
     }
 
-    public function testMappingOrderWithProducts()
+    public function testMappingOrderWithProducts(): void
     {
         $orderData = [
             'order_id' => 1,

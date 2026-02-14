@@ -8,7 +8,6 @@ use App\Application\IdProvider;
 use App\Application\MessageBus;
 use App\Domain\Order\GetOrdersResult;
 use App\Domain\Order\GetOrdersResultsRepository;
-use App\Domain\Order\GetOrdersStatus;
 
 final readonly class FetchOrdersUseCase
 {

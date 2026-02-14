@@ -6,6 +6,9 @@ namespace App\Infrastructure;
 
 interface HttpClient
 {
+    /**
+     * @throws HttpClientException
+     */
     public function post(
         string $url,
         array $headers = [],

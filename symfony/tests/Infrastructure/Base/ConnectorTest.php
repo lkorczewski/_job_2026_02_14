@@ -31,7 +31,7 @@ final class ConnectorTest extends TestCase
             )
             ->willReturn(['status' => 'OK']);
 
-        $connector = new Connector($this->client, 'https://api.test.com', 'TOKEN');
+        $connector = new DefaultConnector($this->client, 'https://api.test.com', 'TOKEN');
 
         $response = $connector->call('getOrders', ['limit' => 10]);
 
