@@ -8,7 +8,7 @@ use App\Domain\Order\Order;
 
 final readonly class DefaultOrderMapper implements OrderMapper
 {
-    public function __construct(private DefaultOrderProductMapper $orderProductMapper)
+    public function __construct(private OrderProductMapper $orderProductMapper)
     {
     }
 

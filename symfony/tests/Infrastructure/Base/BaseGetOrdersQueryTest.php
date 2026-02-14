@@ -98,7 +98,7 @@ final class BaseGetOrdersQueryTest extends TestCase
 
         $result = $this->query->execute();
 
-        self::assertEquals(GetOrdersResult::createError($result->message), $result);
+        self::assertEquals(GetOrdersResult::createError($expectedMessage), $result);
     }
 
     public static function invalidResponseProvider(): \Generator
@@ -110,12 +110,12 @@ final class BaseGetOrdersQueryTest extends TestCase
 
         yield 'invalid status type' => [
             'response' => ['status' => 123],
-            'expectedMessage' => 'Malformed response: invalid `status` field.',
+            'expectedMessage' => 'Malformed response: invalid type of `status` field.',
         ];
 
         yield 'unsupported status value' => [
             'response' => ['status' => 'PENDING'],
-            'expectedMessage' => 'Malformed response: invalid `status` field.',
+            'expectedMessage' => 'Malformed response: invalid value in `status` field.',
         ];
 
         yield 'error response' => [
@@ -126,6 +126,11 @@ final class BaseGetOrdersQueryTest extends TestCase
         yield 'missing orders on success' => [
             'response' => ['status' => 'SUCCESS'],
             'expectedMessage' => 'Malformed response: no `orders` field.',
+        ];
+
+        yield 'invalid orders type on success' => [
+            'response' => ['status' => 'SUCCESS', 'orders' => 'not-an-array'],
+            'expectedMessage' => 'Malformed response: invalid type of `orders` field.',
         ];
     }
 }

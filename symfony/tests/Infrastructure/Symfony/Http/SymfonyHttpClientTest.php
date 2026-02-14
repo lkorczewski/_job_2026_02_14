@@ -89,19 +89,18 @@ final class SymfonyHttpClientTest extends TestCase
 
     public function testRequestThrowingTransportException(): void
     {
+        $exception = new class ('Idle timeout reached')
+            extends RuntimeException
+            implements TransportExceptionInterface {
+        };
+
         $this->client->expects($this->once())
             ->method('request')
-            ->willThrowException(new class ('Idle timeout reached')
-                extends RuntimeException
-                implements TransportExceptionInterface {
-            });
+            ->willThrowException($exception);
 
         $this->expectExceptionObject(new HttpClientException(
             message: 'Idle timeout reached',
-            previous: new class ('Idle timeout reached')
-                extends RuntimeException
-                implements TransportExceptionInterface {
-            },
+            previous: $exception,
         ));
 
         $this->symfonyHttpClient->post('https://api.test.com/connector.php');

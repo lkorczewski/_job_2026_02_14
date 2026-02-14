@@ -37,13 +37,13 @@ final readonly class BaseGetOrdersQuery implements GetOrdersQuery
 
         if (!is_string($response['status'])) {
             return GetOrdersResult::createError(
-                message: 'Malformed response: invalid `status` field.',
+                message: 'Malformed response: invalid type of `status` field.',
             );
         }
 
         if (!in_array($response['status'], ['SUCCESS', 'ERROR'])) {
             return GetOrdersResult::createError(
-                message: 'Malformed response: invalid `status` field.',
+                message: 'Malformed response: invalid value in `status` field.',
             );
         }
 
@@ -56,6 +56,12 @@ final readonly class BaseGetOrdersQuery implements GetOrdersQuery
         if (!isset($response['orders'])) {
             return GetOrdersResult::createError(
                 message: 'Malformed response: no `orders` field.',
+            );
+        }
+
+        if (!is_array($response['orders'])) {
+            return GetOrdersResult::createError(
+                message: 'Malformed response: invalid type of `orders` field.',
             );
         }
 
