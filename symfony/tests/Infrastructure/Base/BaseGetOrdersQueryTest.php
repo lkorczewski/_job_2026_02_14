@@ -10,6 +10,7 @@ use App\Infrastructure\Base\BaseGetOrdersQuery;
 use App\Infrastructure\Base\Connector;
 use App\Infrastructure\Base\OrderMapper;
 use App\Infrastructure\HttpClientException;
+use Generator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
@@ -75,16 +76,24 @@ final class BaseGetOrdersQueryTest extends TestCase
 
     public function testReturningErrorWhenConnectorThrowsException(): void
     {
+        $exception = new HttpClientException('Idle timeout reached');
+
         $this->connector->expects($this->once())
             ->method('call')
             ->with('getOrders', [])
-            ->willThrowException(new HttpClientException('Idle timeout reached'));
+            ->willThrowException($exception);
 
         $this->orderMapper->expects($this->never())->method('map');
 
         $result = $this->query->execute();
 
-        self::assertEquals(GetOrdersResult::createError('Idle timeout reached'), $result);
+        self::assertEquals(
+            GetOrdersResult::createError(
+                message: 'Idle timeout reached',
+                exception: $exception,
+            ),
+            $result
+        );
     }
 
     #[DataProvider('invalidResponseProvider')]
@@ -98,10 +107,16 @@ final class BaseGetOrdersQueryTest extends TestCase
 
         $result = $this->query->execute();
 
-        self::assertEquals(GetOrdersResult::createError($expectedMessage), $result);
+        self::assertEquals(
+            GetOrdersResult::createError(
+                message: $expectedMessage,
+                response: $response,
+            ),
+            $result
+        );
     }
 
-    public static function invalidResponseProvider(): \Generator
+    public static function invalidResponseProvider(): Generator
     {
         yield 'missing status' => [
             'response' => [],

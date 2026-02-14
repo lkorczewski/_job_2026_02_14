@@ -4,12 +4,16 @@ declare(strict_types=1);
 
 namespace App\Domain\Order;
 
+use Exception;
+
 final readonly class GetOrdersResult
 {
     public function __construct(
         public GetOrdersStatus $status,
         public array $orders = [],
         public string $message = '',
+        public ?Exception $exception = null,
+        public ?array $response = null,
     ) {
     }
 
@@ -21,11 +25,16 @@ final readonly class GetOrdersResult
         );
     }
 
-    public static function createError(string $message): self
-    {
+    public static function createError(
+        string $message,
+        ?Exception $exception = null,
+        ?array $response = null
+    ): self {
         return new self(
             status: GetOrdersStatus::ERROR,
             message: $message,
+            exception: $exception,
+            response: $response,
         );
     }
 }
